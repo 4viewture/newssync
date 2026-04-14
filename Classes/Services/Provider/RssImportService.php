@@ -95,11 +95,11 @@ class RssImportService extends AbstractImportService implements ImportProviderIn
 
         $simplePie = new \SimplePie();
         $simplePie->set_cache_location($cacheDir);
-        $simplePie->set_cache_duration($this->emConfiguration['simplePieCacheRssTime']);
+        $simplePie->set_cache_duration(3600);
         $simplePie->set_feed_url($syncConfiguration->getUri());
         $this->log('  URL:   ' . $syncConfiguration->getUri());
         $this->log('  Cache: ' . $cacheDir);
-        $this->log('  Cache: ' . $this->emConfiguration['simplePieCacheRssTime']);
+        $this->log('  Cache: ' . 3600);
         $simplePie->init();
         $items = $simplePie->get_items();
         /** @var \SimplePie_Item $item */

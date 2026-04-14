@@ -153,4 +153,9 @@ abstract class AbstractImportService extends OriginalImportService implements Im
         $slug = $this->generateSlug($this->persistenceManager->getIdentifierByObject($news));
         $this->log('    with slug: ' . $slug);
     }
+
+    public function getGroupForTca(): string
+    {
+        return 'News';
+    }
 }
