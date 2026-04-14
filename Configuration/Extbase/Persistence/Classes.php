@@ -1,7 +1,7 @@
 <?php
 return [
     \Fourviewture\Newssync\Domain\Model\Page::class => [
-        'recordType' => 'Tx_Newssync_Page',
+        'recordType' => 'Tx_sync_Page',
         'tableName' => 'pages',
     ],
 ];

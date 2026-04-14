@@ -15,6 +15,7 @@ return [
         'searchFields' => 'title,uri,description,processingfolder,lastsync,lastsynclog,auto_clear_cache_for_plugin,news_is_hidden_after_import,news_type,news_is_top_news,storage_pid,clear_cache_pages,',
         'iconfile' => \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('newssync') . 'Resources/Public/Icons/tx_newssync_domain_model_syncconfiguration.gif',
         'type' => 'provider',
+        'hideTable' => '1',
     ],
     'types' => [
         '0' => [

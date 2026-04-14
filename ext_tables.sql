@@ -20,6 +20,8 @@ CREATE TABLE tx_newssync_domain_model_syncconfiguration (
 	storage_pid int(11) unsigned DEFAULT '0',
 	clear_cache_pages int(11) unsigned DEFAULT '0' NOT NULL,
 
+	categories int(11) unsigned DEFAULT '0' NOT NULL,
+
 	tstamp int(11) unsigned DEFAULT '0' NOT NULL,
 	crdate int(11) unsigned DEFAULT '0' NOT NULL,
 	cruser_id int(11) unsigned DEFAULT '0' NOT NULL,
@@ -50,13 +52,6 @@ CREATE TABLE tx_newssync_domain_model_syncconfiguration (
 );
 
 #
-# Table structure for table 'tx_newssync_domain_model_syncconfiguration'
-#
-CREATE TABLE tx_newssync_domain_model_syncconfiguration (
-	categories int(11) unsigned DEFAULT '0' NOT NULL,
-);
-
-#
 # Table structure for table 'tx_newssync_syncconfiguration_clearcachepages_page_mm'
 #
 CREATE TABLE tx_newssync_syncconfiguration_clearcachepages_page_mm (
@@ -70,3 +65,11 @@ CREATE TABLE tx_newssync_syncconfiguration_clearcachepages_page_mm (
 );
 
 ## EXTENSION BUILDER DEFAULTS END TOKEN - Everything BEFORE this line is overwritten with the defaults of the extension builder
+
+
+CREATE TABLE tx_sync_domain_model_syncconfiguration
+(
+	news_type varchar(100) NOT NULL DEFAULT '0',
+	news_is_hidden_after_import tinyint(1) unsigned DEFAULT '0' NOT NULL,
+	news_is_top_news tinyint(1) unsigned DEFAULT '0' NOT NULL,
+);

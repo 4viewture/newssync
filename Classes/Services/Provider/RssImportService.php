@@ -2,31 +2,26 @@
 
 namespace Fourviewture\Newssync\Services\Provider;
 
+use FourViewture\Sync\Services\Provider\ImportProviderInterface;
+use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
 use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationPathDoesNotExistException;
-use Fourviewture\Newssync\Services\Exception\OfflineException;
+use FourViewture\Sync\Services\Exception\OfflineException;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
 use TYPO3\CMS\Extbase\Persistence\Exception\UnknownObjectException;
 use TYPO3\CMS\Core\Resource\Exception\ExistingTargetFileNameException;
-use TYPO3\CMS\Core\Resource\File;
-use Fourviewture\Newssync\Domain\Model\SyncConfiguration;
-use GeorgRinger\News\Domain\Model\FileReference;
+use FourViewture\Sync\Domain\Model\SyncConfiguration;
 use GeorgRinger\News\Domain\Model\News;
 use GeorgRinger\News\Domain\Repository\NewsRepository;
-use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
-use TYPO3\CMS\Core\Core\Environment;
-use TYPO3\CMS\Core\Resource\Index\FileIndexRepository;
-use TYPO3\CMS\Core\Resource\ResourceFactory;
-use TYPO3\CMS\Core\Resource\ResourceStorage;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-use TYPO3\CMS\Core\Utility\File\BasicFileUtility;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
+
 use TYPO3\CMS\Extbase\Object\ObjectManager;
 use TYPO3\CMS\Extbase\Persistence\Generic\PersistenceManager;
 
-class RssImportService extends AbstractImportService
+#[AutoconfigureTag('4viewture.sync.provider')]
+class RssImportService extends AbstractImportService implements ImportProviderInterface
 {
     public const IMPORT_ID = 'newssync_rssimport';
 
@@ -58,13 +53,12 @@ class RssImportService extends AbstractImportService
      * @throws ExtensionConfigurationPathDoesNotExistException
      */
     public function __construct(
-        NewsRepository $newsRepository,
         PersistenceManager $persistenceManager,
         ?ConnectionPool $connectionPool = null,
         ?StorageRepository $storageRepository = null
     )
     {
-        parent::__construct($newsRepository, $persistenceManager, $connectionPool, $storageRepository);
+        parent::__construct($persistenceManager, $connectionPool, $storageRepository);
 
         if (!class_exists('SimplePie')) {
             require_once ExtensionManagementUtility::extPath('newssync') . 'Resources/Private/PHP/vendor/autoload.php';

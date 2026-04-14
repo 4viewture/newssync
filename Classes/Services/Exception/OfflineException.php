@@ -2,6 +2,11 @@
 
 namespace Fourviewture\Newssync\Services\Exception;
 
-class OfflineException extends SyncException
+use FourViewture\Sync\Services\Exception\OfflineException as OriginalException;
+
+/**
+ * @deprecated
+ */
+class OfflineException extends OriginalException
 {
 }

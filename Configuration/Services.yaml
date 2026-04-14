@@ -13,9 +13,3 @@ services:
     autowire: true
     autoconfigure: true
     public: true
-
-  Fourviewture\Newssync\Command\SyncAllCommandController:
-    tags:
-      - name: 'console.command'
-        command: 'newssync:syncAll'
-        schedulable: true

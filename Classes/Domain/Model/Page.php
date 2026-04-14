@@ -1,7 +1,9 @@
 <?php
+
+declare(strict_types=1);
 namespace Fourviewture\Newssync\Domain\Model;
 
-use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
+use FourViewture\Sync\Domain\Model\Page as OriginalPage;
 
 /***************************************************************
  *
@@ -29,73 +31,8 @@ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
  ***************************************************************/
 
 /**
- * Pages
+ * @deprecated
  */
-class Page extends AbstractEntity
+class Page extends OriginalPage
 {
-    /**
-     * title
-     *
-     * @var string
-     */
-    protected $navTitle = null;
-
-    /**
-     * Doktype
-     *
-     * @var string
-     */
-    protected $doktype = null;
-
-    /**
-     * @return string
-     */
-    public function getNavTitle()
-    {
-        return $this->navTitle;
-    }
-
-    /**
-     * @param string $navTitle
-     */
-    public function setNavTitle($navTitle)
-    {
-        $this->navTitle = $navTitle;
-    }
-
-    /**
-     * Returns the uid
-     *
-     * @return int
-     */
-    public function getUid(): ?int
-    {
-        return $this->uid;
-    }
-
-    /**
-     * Returns the pid
-     *
-     * @return int
-     */
-    public function getPid(): ?int
-    {
-        return $this->pid;
-    }
-
-    /**
-     * @return string
-     */
-    public function getDoktype()
-    {
-        return $this->doktype;
-    }
-
-    /**
-     * @param string $doktype
-     */
-    public function setDoktype($doktype)
-    {
-        $this->doktype = $doktype;
-    }
 }
